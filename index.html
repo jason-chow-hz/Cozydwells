@@ -3,59 +3,388 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cozydwells — Choose Your Language</title>
-  <link rel="alternate" hreflang="en" href="https://cozydwells.com/en/index.html" />
-  <link rel="alternate" hreflang="de" href="https://cozydwells.com/de/index.html" />
-  <link rel="alternate" hreflang="fr" href="https://cozydwells.com/fr/index.html" />
+  <title>Cozydwells — Baby Cots, Rockers & Highchairs | Designed for European Families</title>
+  <meta name="description" content="Premium baby products trusted by 10,000+ families across Europe. Portable cots, electric rockers, and convertible highchairs. EU safety certified. Free delivery on Amazon UK, DE & FR.">
+
+  <!-- Hreflang SEO -->
+  <link rel="alternate" hreflang="en" href="https://cozydwells.com/en/" />
+  <link rel="alternate" hreflang="de" href="https://cozydwells.com/de/" />
+  <link rel="alternate" hreflang="fr" href="https://cozydwells.com/fr/" />
   <link rel="alternate" hreflang="x-default" href="https://cozydwells.com/" />
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Inter',sans-serif;background:#fefcf9;color:#3a3045;display:flex;align-items:center;justify-content:center;min-height:100vh}
-    .selector{text-align:center;padding:40px}
-    .logo{font-family:'Georgia',serif;font-size:2rem;font-weight:700;margin-bottom:8px}
-    .logo span{color:#c4956a}
-    .subtitle{color:#8b7e98;margin-bottom:40px;font-size:1.1rem}
-    .lang-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
-    .lang-card{background:#fff;border:1px solid #f0ebe2;border-radius:16px;padding:32px 40px;text-decoration:none;color:#3a3045;transition:all .25s;min-width:160px}
-    .lang-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06);border-color:#c4956a}
-    .lang-flag{font-size:3rem;display:block;margin-bottom:12px}
-    .lang-name{font-size:1.2rem;font-weight:600;display:block;margin-bottom:4px}
-    .lang-local{font-size:.85rem;color:#8b7e98}
-    .auto-detect{margin-top:32px;font-size:.85rem;color:#bbb}
-  </style>
-  <script>
-    (function(){
-      var saved = localStorage.getItem('cozydwells-lang');
-      if (!saved) {
-        var browser = navigator.language.slice(0,2);
-        saved = ['de','fr'].includes(browser) ? browser : 'en';
-      }
-      // Don't auto-redirect on root — let user choose
-    })();
+
+  <!-- SEO: Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Cozydwells",
+    "url": "https://cozydwells.com",
+    "description": "Premium baby products for modern European families.",
+    "sameAs": [
+      "https://www.amazon.co.uk/s?me=ARCA6BV4YX1NS",
+      "https://www.amazon.de/s?me=ARCA6BV4YX1NS",
+      "https://www.amazon.fr/s?me=ARCA6BV4YX1NS"
+    ]
+  }
   </script>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="selector">
-    <div class="logo">Cozydwells<span>.</span></div>
-    <p class="subtitle">Choose your language / Wählen Sie Ihre Sprache / Choisissez votre langue</p>
-    <div class="lang-grid">
-      <a href="/en/" class="lang-card">
-        <span class="lang-flag">🇬🇧</span>
-        <span class="lang-name">English</span>
-        <span class="lang-local">English</span>
-      </a>
-      <a href="/de/" class="lang-card">
-        <span class="lang-flag">🇩🇪</span>
-        <span class="lang-name">Deutsch</span>
-        <span class="lang-local">German</span>
-      </a>
-      <a href="/fr/" class="lang-card">
-        <span class="lang-flag">🇫🇷</span>
-        <span class="lang-name">Français</span>
-        <span class="lang-local">French</span>
-      </a>
-    </div>
-    <p class="auto-detect">We'll remember your choice for next time</p>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span>🇪🇺 EU Safety Certified</span>
+    <span>🚚 Free Delivery via Amazon</span>
+    <span>⭐ 4.2★ Rated by 1,000+ Parents</span>
+    <span>🔄 30-Day Return</span>
   </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">Cozydwells<span class="logo-dot">.</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <div class="nav-dropdown">
+        <a href="#products">Shop by Category ▾</a>
+        <div class="dropdown-menu">
+          <a href="#" onclick="filterProducts('crib');return false">🛏️ Baby Cots & Bassinets</a>
+          <a href="#" onclick="filterProducts('rocker');return false">🎵 Electric Rockers</a>
+          <a href="#" onclick="filterProducts('highchair');return false">🍽️ Highchairs</a>
+        </div>
+      </div>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="switchLang('en')">EN</button>
+        <button class="lang-btn" onclick="switchLang('de')">DE</button>
+        <button class="lang-btn" onclick="switchLang('fr')">FR</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#" onclick="filterProducts('crib');return false">Cots & Bassinets</a>
+    <a href="#" onclick="filterProducts('rocker');return false">Electric Rockers</a>
+    <a href="#" onclick="filterProducts('highchair');return false">Highchairs</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge-row">
+      <span class="hero-tag">🌿 New Collection 2025</span>
+      <span class="hero-tag hero-tag-alt">EN 12790 Certified</span>
+    </div>
+    <h1>Safe Sleep.<br>Gentle Soothe.<br>Happy Meals.</h1>
+    <p>Thoughtfully designed baby gear that adapts as your child grows. From bedside cots to portable highchairs — trusted by families across Europe.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-primary">Shop Bestsellers</a>
+      <a href="#about" class="btn btn-outline">Why Parents Choose Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>10,000+</strong><span>Families</span></div>
+      <div class="hero-stat"><strong>4.2★</strong><span>Avg. Rating</span></div>
+      <div class="hero-stat"><strong>3</strong><span>EU Markets</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Safety Banner -->
+<section class="safety-banner">
+  <div class="safety-inner">
+    <div class="safety-item">
+      <div class="safety-icon">🛡️</div>
+      <div>
+        <strong>EU Safety Certified</strong>
+        <p>All products meet EN safety standards for children's products</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="safety-icon">🧪</div>
+      <div>
+        <strong>BPA-Free Materials</strong>
+        <p>Non-toxic, baby-safe fabrics and components throughout</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="safety-icon">✅</div>
+      <div>
+        <strong>Quality Tested</strong>
+        <p>Each product undergoes rigorous durability and stability testing</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="safety-icon">🔄</div>
+      <div>
+        <strong>30-Day Returns</strong>
+        <p>Not satisfied? Easy returns via Amazon — no questions asked</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="products">
+  <div class="section-header">
+    <span class="section-tag">Our Collection</span>
+    <h2>Designed for every moment</h2>
+    <p>Three product lines, each engineered for one thing — making life with baby a little easier.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterProducts('crib')">
+      <div class="cat-img cot-bg"></div>
+      <div class="cat-body">
+        <span class="cat-age">0–24 months</span>
+        <h3>Baby Cots & Bassinets</h3>
+        <p>3-in-1 designs with co-sleeper mode, adjustable height, and lockable wheels for effortless mobility.</p>
+        <span class="cat-link">Shop Cots →</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('rocker')">
+      <div class="cat-img rocker-bg"></div>
+      <div class="cat-body">
+        <span class="cat-age">0–9 kg</span>
+        <h3>Electric Baby Rockers</h3>
+        <p>Bluetooth-enabled swings with 5 speeds, remote control, and foldable design — soothe hands-free.</p>
+        <span class="cat-link">Shop Rockers →</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('highchair')">
+      <div class="cat-img highchair-bg"></div>
+      <div class="cat-body">
+        <span class="cat-age">6–36 months</span>
+        <h3>Baby Highchairs</h3>
+        <p>3-in-1 convertible feeding chairs that transform from high chair to booster to toddler seat.</p>
+        <span class="cat-link">Shop Highchairs →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Grid -->
+<section class="products" id="products-list">
+  <div class="section-header">
+    <span class="section-tag">All Products</span>
+    <h2>Find the perfect match</h2>
+  </div>
+  <div class="product-filters">
+    <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('crib')">🛏️ Cots & Bassinets</button>
+    <button class="filter-btn" onclick="filterProducts('rocker')">🎵 Electric Rockers</button>
+    <button class="filter-btn" onclick="filterProducts('highchair')">🍽️ Highchairs</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Comparison Table -->
+<section class="comparison" id="comparison">
+  <div class="section-header">
+    <span class="section-tag">Compare</span>
+    <h2>Not sure which one?</h2>
+    <p>Quick comparison to help you choose the right product for your family.</p>
+  </div>
+  <div class="compare-table-wrap">
+    <table class="compare-table" id="compareTable"></table>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-header">
+    <span class="section-tag">Reviews</span>
+    <h2>What parents say</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"This 3-in-1 cot has been a game changer. The co-sleeper mode gave me such peace of mind during those first months. Sturdy, beautiful, and so practical."</p>
+      <div class="testimonial-author">
+        <strong>Marie L.</strong>
+        <span>🇫🇷 Verified Buyer · Amazon FR</span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"Der elektrische Wippe ist fantastisch! Endlich kann ich duschen während mein Baby friedlich schaukelt. Die Bluetooth-Funktion ist ein Bonus."</p>
+      <div class="testimonial-author">
+        <strong>Anna K.</strong>
+        <span>🇩🇪 Verified Buyer · Amazon DE</span>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★☆</div>
+      <p>"Great highchair for the price. Easy to clean, folds away nicely, and our 8-month-old loves it. Only wish it came in more colours!"</p>
+      <div class="testimonial-author">
+        <strong>James T.</strong>
+        <span>🇬🇧 Verified Buyer · Amazon UK</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <span class="section-tag">FAQ</span>
+    <h2>Frequently asked questions</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Are Cozydwells products safety certified for use in Europe?</summary>
+      <p>Yes. All Cozydwells products meet or exceed the relevant <strong>EN (European Norm) safety standards</strong> for children's products, including EN 12790 for reclined cradles, EN 14988 for high chairs, and EN 16232 for infant swings. Our products are CE marked and undergo rigorous third-party testing.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What materials are used? Are they safe for babies?</summary>
+      <p>We use <strong>BPA-free, phthalate-free, and lead-free materials</strong> throughout. Our fabrics are OEKO-TEX® certified, meaning they've been tested for harmful substances. All plastics are food-grade, and metal components are powder-coated with non-toxic finishes.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I order? Do you ship to my country?</summary>
+      <p>We currently sell through <strong>Amazon UK, Amazon DE, and Amazon FR</strong>. This means you get Amazon's reliable delivery, customer service, and return policy. Simply click "Buy on Amazon" on any product to be taken directly to the correct store for your region.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is your return policy?</summary>
+      <p>All purchases are covered by <strong>Amazon's 30-day return policy</strong>. If you're not completely satisfied, you can return your product within 30 days for a full refund. No questions asked.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What age/weight are your products suitable for?</summary>
+      <p><strong>Cots & Bassinets:</strong> Birth to 24 months (up to 9 kg for co-sleeper mode). <strong>Electric Rockers:</strong> Birth to 9 kg (approx. 6 months). <strong>Highchairs:</strong> 6 months to 3 years (up to 15 kg). Always check the individual product page for exact specifications.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I clean the fabrics and surfaces?</summary>
+      <p>Absolutely. All fabric covers are <strong>removable and machine washable</strong> (30°C delicate cycle). Hard surfaces can be wiped clean with a damp cloth and mild detergent. The highchair tray is <strong>dishwasher safe</strong>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <h2>Join the Cozydwells family</h2>
+    <p>Get parenting tips, new product launches, and exclusive Amazon deals delivered to your inbox.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Your email address" required class="newsletter-input">
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+    <p class="newsletter-note">No spam. Unsubscribe anytime. We'll never share your email.</p>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-content">
+    <span class="section-tag">Our Story</span>
+    <h2>We believe every baby deserves a cozy start</h2>
+    <p>Cozydwells was born from a simple observation: baby products should be <strong>safe, stylish, and practical</strong> — without costing a fortune. As parents ourselves, we were tired of choosing between quality and affordability.</p>
+    <p>Every Cozydwells product is designed in-house, tested to European safety standards, and sold directly through Amazon to keep prices fair. No middlemen, no retail markups — just well-designed baby gear that works.</p>
+    <div class="about-stats">
+      <div class="stat"><strong>10,000+</strong> Happy Families</div>
+      <div class="stat"><strong>4.2★</strong> Average Rating</div>
+      <div class="stat"><strong>3</strong> Product Lines</div>
+      <div class="stat"><strong>3</strong> EU Markets</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="section-tag">Get in Touch</span>
+    <h2>We'd love to hear from you</h2>
+    <p>Questions about our products? Partnership inquiries? Just want to say hello?</p>
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3>Email Us</h3>
+      <p>hello@cozydwells.com</p>
+      <span class="contact-sub">Response within 24 hours</span>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🛒</div>
+      <h3>Shop on Amazon</h3>
+      <div class="amazon-mini-links">
+        <a href="https://www.amazon.co.uk/s?me=ARCA6BV4YX1NS&marketplaceID=A1F83G8C2ARO7P" target="_blank" rel="noopener">🇬🇧 Amazon UK</a>
+        <a href="https://www.amazon.de/s?me=ARCA6BV4YX1NS&marketplaceID=A1PA6795UKMFR9" target="_blank" rel="noopener">🇩🇪 Amazon DE</a>
+        <a href="https://www.amazon.fr/s?me=ARCA6BV4YX1NS&marketplaceID=A13V1IB3VIYZZH" target="_blank" rel="noopener">🇫🇷 Amazon FR</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📱</div>
+      <h3>Follow Us</h3>
+      <p>Instagram · Facebook · Pinterest</p>
+      <span class="contact-sub">@cozydwells</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Cozydwells<span class="logo-dot">.</span></span>
+      <p>Safe, stylish baby products for modern European families. Designed with love, tested with care.</p>
+      <div class="footer-trust">
+        <span>🇪🇺 CE Certified</span>
+        <span>🧪 OEKO-TEX®</span>
+        <span>🛡️ EN Safety Standards</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Products</h4>
+        <a href="#" onclick="filterProducts('crib');return false">Baby Cots</a>
+        <a href="#" onclick="filterProducts('rocker');return false">Electric Rockers</a>
+        <a href="#" onclick="filterProducts('highchair');return false">Highchairs</a>
+        <a href="#comparison">Compare All</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#faq">Shipping & Returns</a>
+        <a href="#faq">Safety Certifications</a>
+      </div>
+      <div>
+        <h4>Shop on Amazon</h4>
+        <a href="https://www.amazon.co.uk/s?me=ARCA6BV4YX1NS&marketplaceID=A1F83G8C2ARO7P" target="_blank" rel="noopener">🇬🇧 Amazon UK</a>
+        <a href="https://www.amazon.de/s?me=ARCA6BV4YX1NS&marketplaceID=A1PA6795UKMFR9" target="_blank" rel="noopener">🇩🇪 Amazon DE</a>
+        <a href="https://www.amazon.fr/s?me=ARCA6BV4YX1NS&marketplaceID=A13V1IB3VIYZZH" target="_blank" rel="noopener">🇫🇷 Amazon FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Cozydwells. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </div>
+</footer>
+
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
 </body>
 </html>
