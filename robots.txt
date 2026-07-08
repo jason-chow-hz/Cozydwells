@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cozydwells.com/sitemap.xml

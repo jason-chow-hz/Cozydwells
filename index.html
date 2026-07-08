@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozydwells — Choose Your Language</title>
+  <link rel="alternate" hreflang="en" href="https://cozydwells.com/en/index.html" />
+  <link rel="alternate" hreflang="de" href="https://cozydwells.com/de/index.html" />
+  <link rel="alternate" hreflang="fr" href="https://cozydwells.com/fr/index.html" />
+  <link rel="alternate" hreflang="x-default" href="https://cozydwells.com/" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#fefcf9;color:#3a3045;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .selector{text-align:center;padding:40px}
+    .logo{font-family:'Georgia',serif;font-size:2rem;font-weight:700;margin-bottom:8px}
+    .logo span{color:#c4956a}
+    .subtitle{color:#8b7e98;margin-bottom:40px;font-size:1.1rem}
+    .lang-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+    .lang-card{background:#fff;border:1px solid #f0ebe2;border-radius:16px;padding:32px 40px;text-decoration:none;color:#3a3045;transition:all .25s;min-width:160px}
+    .lang-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06);border-color:#c4956a}
+    .lang-flag{font-size:3rem;display:block;margin-bottom:12px}
+    .lang-name{font-size:1.2rem;font-weight:600;display:block;margin-bottom:4px}
+    .lang-local{font-size:.85rem;color:#8b7e98}
+    .auto-detect{margin-top:32px;font-size:.85rem;color:#bbb}
+  </style>
+  <script>
+    (function(){
+      var saved = localStorage.getItem('cozydwells-lang');
+      if (!saved) {
+        var browser = navigator.language.slice(0,2);
+        saved = ['de','fr'].includes(browser) ? browser : 'en';
+      }
+      // Don't auto-redirect on root — let user choose
+    })();
+  </script>
+</head>
+<body>
+  <div class="selector">
+    <div class="logo">Cozydwells<span>.</span></div>
+    <p class="subtitle">Choose your language / Wählen Sie Ihre Sprache / Choisissez votre langue</p>
+    <div class="lang-grid">
+      <a href="/en/" class="lang-card">
+        <span class="lang-flag">🇬🇧</span>
+        <span class="lang-name">English</span>
+        <span class="lang-local">English</span>
+      </a>
+      <a href="/de/" class="lang-card">
+        <span class="lang-flag">🇩🇪</span>
+        <span class="lang-name">Deutsch</span>
+        <span class="lang-local">German</span>
+      </a>
+      <a href="/fr/" class="lang-card">
+        <span class="lang-flag">🇫🇷</span>
+        <span class="lang-name">Français</span>
+        <span class="lang-local">French</span>
+      </a>
+    </div>
+    <p class="auto-detect">We'll remember your choice for next time</p>
+  </div>
+</body>
+</html>
